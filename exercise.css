@@ -1,0 +1,14 @@
+.exercise {
+    border-left: 4px solid var(--blockquote-important-color);
+    background: var(--quote-bg);
+    padding: 0.5em 1em;
+    margin: 1em 0;
+}
+
+.exercise-title {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    color: var(--blockquote-important-color);
+    font-weight: bold;
+}

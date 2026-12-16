@@ -26,6 +26,9 @@ jobs:
         with:
           mdbook-version: "0.5.4"
 
+      - name: Test exercise preprocessor
+        run: python3 -m unittest discover -s tests
+
       - name: Build book
         run: mdbook build
 

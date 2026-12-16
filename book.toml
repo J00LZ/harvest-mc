@@ -6,11 +6,15 @@ src = "src"
 
 [build]
 build-dir = "book"
-create-missing = false
+
+[preprocessor.exercise]
+command = "python3 scripts/mdbook-exercise.py"
+before = ["links"]
 
 [output.html]
 git-repository-url = "https://github.com/J00LZ/harvest-mc"
 edit-url-template = "https://github.com/J00LZ/harvest-mc/edit/main/{path}"
+additional-css = ["exercise.css"]
 
 [output.html.playground]
 editable = true

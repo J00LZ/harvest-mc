@@ -1,14 +1,35 @@
 # Traits
+A trait definition looks a lot like an interface in Java or Typescript. Which makes sense since they work the same way, you define a mandatory structure that you can then reuse for different types.
 
+## `impl`ementing traits
+{{#playground impl.rs editable}}
+
+> [!EXERCISE]
+> Add a new implementation for `Foo` and make it do something different
 
 ## `Display` and `Debug`
-The `Display` and `Debug` traits are used to convert types to text. 
+The `Display` and `Debug` traits are used to convert types to text.
+
+To call the display trait, you can use `{}` to refer to an argument of the `println!()` macro. You can be more specific by using `{0}` for the first argument after the formatting string. Next to this you can add specifiers to it as well, for this you first have to seperate out the argument and the specifier with a colon, and then write down a specifier. For the `Debug` trait for example you'd use the `?` specifier, resulting in `{:?}` (or `{0:?}` if you want to be overly specific).
 
 {{#playground traits.rs editable}}
 
-The `println!()` macro can do a lot more magic as well, such as formatting numbers in hexadecimal, octal or binary. Since this replaces the standard formatting via the `Display` trait you'll need to remove the `to_string` call for the next part. 
+The `println!()` macro can do a lot more magic as well, such as formatting numbers in hexadecimal, octal or binary[^formatting_traits].
 
-To do this you need to add a specifier in the reference to the argument (the `{}` part in the macro call), first you tell it that you're listing specifiers by adding a semicolon to the reference, and then you can tell it to use hexadecimal (`x`), octal (`o`) or binary (`b`).
+[^formatting_traits]: This is actually done by the `UpperHex` and `LowerHex`, `Octal` and `Binary` traits
 
-Try it yourself!
+> [!EXERCISE]
+> Make the number display in Hexadecimal (`x` or `X`), Octal (`o`) or Binary.
+> Remember that it's a specifier we're talking about
+>
+> bonus: make it display all three options with just one argument
 
+## Converting `From` and `Into` things
+Converting between things is normally done with the `From` and `Into` traits. Or with the `TryFrom` and `TryInto` traits if the conversion can fail.
+
+Normally you'd only define an `impl From<X> for Y` for your code, since you get an automatic `Into<Y> for X` out of it as well.
+
+{{#playground from_into.rs editable}}
+
+> [!EXERCISE]
+> Try to implement `From<B> for A` and use it as well
