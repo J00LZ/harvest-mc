@@ -14,3 +14,29 @@ Next to this we have references (`&{type}`), which allow you to, well, refer to 
 
 But like most languages (including English) you probably want to make words out of `char`'s, so we also have `String` and `&str`. The difference between these two will be in [ownership](../ownership/chapter.md)
 
+## Mutability
+In Rust, you declare variables with the `let` keyword. However, these are immutible by default. See what happens if you try to change the value of one:
+
+{{#playground mutability.rs editable}}
+
+To be able to change the value of a variable you need to make it mutable by adding `mut` in front of the variable name. Try to fix the program above! By making this explicit syntax, you're forced to think if a variable should really be mutable. 
+
+Additionnaly, you can declare a constant with the `const` keyword. These are always immutable, and need to be computable at compile time, not runtime. Watch out, this is not the same as `const` in Typescript! That one is actually similar to `let` in Rust. And `let` in TS is `let mut` in Rust!
+
+## Shadowing
+You can shadow an immutable variable by declaring a new variable with the same name as a previous variable. In effect, the second variable overshadows the first, taking any uses of the variable name to itself until either it itself is shadowed or the scope ends. We can shadow a variable by using the same variable’s name and repeating the use of the `let` keyword as follows:
+
+{{#playground shadowing.rs editable}}
+
+This program first binds x to a value of 5. Then, it creates a new variable x by repeating let x = , taking the original value and adding 1 so that the value of x is 6. Then, within an inner scope created with the curly brackets, the third let statement also shadows x and creates a new variable, multiplying the previous value by 2 to give x a value of 12. When that scope is over, the inner shadowing ends and x returns to being 6. See what happens when you run the program.
+
+Shadowing is different from marking a variable as `mut` because we’ll get a compile-time error if we accidentally try to reassign to this variable without using the `let` keyword. By using `let`, we can perform a few transformations on a value but have the variable be immutable after those transformations have completed.
+
+The other difference between `mut` and shadowing is that because we’re effectively creating a new variable when we use the `let` keyword again, we can change the type of the value but reuse the same name. For example, say our program asks a user to show how many spaces they want between some text by inputting space characters, and then we want to store that input as a number:
+
+```
+    let spaces = "   ";
+    let spaces = spaces.len();
+```
+
+If you instead try to use a `let mut` variable without shadowing in the second line, you'll get a compiler error.
