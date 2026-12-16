@@ -6,6 +6,6 @@
 
 1. [Rust Basics](./basics/chapter.md)
 2. [Traits](./traits/chapter.md)
-2. [Ownership](./ownership/chapter.md)
-3. [Lifetimes](./lifetimes/chapter.md)
-4. [Unsafe Rust](./unsafe/chapter.md)
+3. [Ownership](./ownership/chapter.md)
+4. [Lifetimes](./lifetimes/chapter.md)
+5. [Unsafe Rust](./unsafe/chapter.md)

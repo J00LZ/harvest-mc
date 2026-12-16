@@ -2,6 +2,15 @@
 title = "Rust Masterclass"
 authors = ["Julius de Jeu", "Bram Elderhorst"]
 language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+git-repository-url = "https://github.com/J00LZ/harvest-mc"
+edit-url-template = "https://github.com/J00LZ/harvest-mc/edit/main/{path}"
 
 [output.html.playground]
 editable = true
