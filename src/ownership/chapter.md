@@ -33,12 +33,6 @@ work through the examples that illustrate them:
 
 ### Variable Scope
 
-Now that we’re past basic Rust syntax, we won’t include all the `fn main() {`
-code in the examples, so if you’re following along, make sure to put the
-following examples inside a `main` function manually. As a result, our examples
-will be a bit more concise, letting us focus on the actual details rather than
-boilerplate code.
-
 As a first example of ownership, we’ll look at the scope of some variables. A
 _scope_ is the range within a program for which an item is valid. Take the
 following variable:
@@ -52,13 +46,9 @@ hardcoded into the text of our program. The variable is valid from the point at
 which it’s declared until the end of the current scope. Listing 4-1 shows a
 program with comments annotating where the variable `s` would be valid.
 
-<Listing number="4-1" caption="A variable and the scope in which it is valid">
+{{#playground variable_scope.rs editable}}
 
-```rust
-{{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-01/src/main.rs:here}}
-```
-
-</Listing>
+<span class="caption">Listing 4-1: A variable and the scope in which it is valid</span>
 
 In other words, there are two important points in time here:
 
@@ -80,9 +70,7 @@ let s = String::from("hello");
 
 This kind of string _can_ be mutated:
 
-```rust
-{{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-01-can-mutate-string/src/main.rs:here}}
-```
+{{#playground mutate_string.rs editable}}
 
 So, what’s the difference here? Why can `String` be mutated but literals
 cannot? The difference is in how these two types deal with memory.
@@ -122,9 +110,7 @@ Rust takes a different path: The memory is automatically returned once the
 variable that owns it goes out of scope. Here’s a version of our scope example
 from Listing 4-1 using a `String` instead of a string literal:
 
-```rust
-{{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-02-string-scope/src/main.rs:here}}
-```
+{{#playground string_scope.rs editable}}
 
 > [!EXERCISE]
 > Try to use `s` while it is valid. Then when it isn't valid, look at the errors.
@@ -150,13 +136,9 @@ we’ve allocated on the heap. Let’s explore some of those situations now.
 Multiple variables can interact with the same data in different ways in Rust.
 Listing 4-2 shows an example using an integer.
 
-<Listing number="4-2" caption="Assigning the integer value of variable `x` to `y`">
+{{#playground copy_assignment.rs editable}}
 
-```rust
-{{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-02/src/main.rs:here}}
-```
-
-</Listing>
+<span class="caption">Listing 4-2: Assigning the integer value of variable `x` to `y`</span>
 
 We can probably guess what this is doing: “Bind the value `5` to `x`; then, make
 a copy of the value in `x` and bind it to `y`.” We now have two variables, `x`
@@ -166,9 +148,7 @@ onto the stack.
 
 Now let’s look at the `String` version:
 
-```rust
-{{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-03-string-move/src/main.rs:here}}
-```
+{{#playground string_move.rs editable}}
 
 This looks very similar, so we might assume that the way it works would be the
 same: That is, the second line would make a copy of the value in `s1` and bind
@@ -227,19 +207,13 @@ corruption, which can potentially lead to security vulnerabilities.
 
 To ensure memory safety, after the line `let s2 = s1;`, Rust considers `s1` as
 no longer valid. Therefore, Rust doesn’t need to free anything when `s1` goes
-out of scope. Check out what happens when you try to use `s1` after `s2` is
-created; it won’t work:
+out of scope.
 
-```rust,ignore,does_not_compile
-{{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-04-cant-use-after-move/src/main.rs:here}}
-```
+{{#playground use_after_move.rs editable}}
 
-You’ll get an error like this because Rust prevents you from using the
-invalidated reference:
-
-```console
-{{#include ../listings/ch04-understanding-ownership/no-listing-04-cant-use-after-move/output.txt}}
-```
+> [!EXERCISE]
+> Run this example to see the compiler error you get when trying
+> to use `s1` after it has moved
 
 If you’ve heard the terms _shallow copy_ and _deep copy_ while working with
 other languages, the concept of copying the pointer, length, and capacity
@@ -271,9 +245,7 @@ memory being freed via the `drop` function as well. When you assign a completely
 new value to an existing variable, Rust will call `drop` and free the original
 value’s memory immediately. Consider this code, for example:
 
-```rust
-{{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-04b-replacement-drop/src/main.rs:here}}
-```
+{{#playground replacement_drop.rs editable}}
 
 We initially declare a variable `s` and bind it to a `String` with the value
 `"hello"`. Then, we immediately create a new `String` with the value `"ahoy"`
@@ -301,9 +273,7 @@ at the end, it will be `"ahoy, world!"`.
 If we _do_ want to deeply copy the heap data of the `String`, not just the
 stack data, we can use a common method called `clone`. Here’s an example of the `clone` method in action:
 
-```rust
-{{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-05-clone/src/main.rs:here}}
-```
+{{#playground string_clone.rs editable}}
 
 This works just fine and explicitly produces the behavior shown in Figure 4-3,
 where the heap data _does_ get copied.
@@ -317,9 +287,7 @@ different is going on.
 There’s another wrinkle we haven’t talked about yet. This code using
 integers—part of which was shown in Listing 4-2—works and is valid:
 
-```rust
-{{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-06-copy/src/main.rs:here}}
-```
+{{#playground copy_values.rs editable}}
 
 But this code seems to contradict what we just learned: We don’t have a call to
 `clone`, but `x` is still valid and wasn’t moved into `y`.
@@ -345,13 +313,9 @@ assigning a value to a variable. Passing a variable to a function will move or
 copy, just as assignment does. Listing 4-3 has an example with some annotations
 showing where variables go into and out of scope.
 
-<Listing number="4-3" file-name="src/main.rs" caption="Functions with ownership and scope annotated">
+{{#playground function_arguments.rs editable}}
 
-```rust
-{{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-03/src/main.rs}}
-```
-
-</Listing>
+<span class="caption">Listing 4-3: Functions with ownership and scope annotated</span>
 
 > [!EXERCISE]
 > If we tried to use `s` after the call to `takes_ownership`, Rust would throw a
@@ -365,13 +329,9 @@ Returning values can also transfer ownership. Listing 4-4 shows an example of a
 function that returns some value, with similar annotations as those in Listing
 4-3.
 
-<Listing number="4-4" file-name="src/main.rs" caption="Transferring ownership of return values">
+{{#playground return_values.rs editable}}
 
-```rust
-{{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-04/src/main.rs}}
-```
-
-</Listing>
+<span class="caption">Listing 4-4: Transferring ownership of return values</span>
 
 The ownership of a variable follows the same pattern every time: Assigning a
 value to another variable moves it. When a variable that includes data on the
@@ -387,6 +347,10 @@ from the body of the function that we might want to return as well.
 Luckily for us, Rust has a feature for using a value without
 transferring ownership: references. See next chapter.
 
+The playground examples are from [The Rust Programming Language] and are
+used under the [MIT license](LICENSE-MIT.txt).
+
+[The Rust Programming Language]: https://github.com/rust-lang/book/tree/c976903459e37407cfa6964530ea3469957b3549/listings/ch04-understanding-ownership
 [data-types]: ch03-02-data-types.html#data-types
 [ch8]: ch08-02-strings.html
 [traits]: ch10-02-traits.html
