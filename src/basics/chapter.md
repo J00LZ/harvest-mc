@@ -40,3 +40,15 @@ The other difference between `mut` and shadowing is that because we’re effecti
 ```
 
 If you instead try to use a `let mut` variable without shadowing in the second line, you'll get a compiler error.
+
+## `Result` and `Option`
+The enums `Result` and `Option` are used for error handling. You should see the `Result` enum as an exception, and the `Option` enum as a nullable value.
+
+`Result` has two variants, `Ok` and `Err`. `Ok` is used for the success value, and `Err` if something goes wrong. In the following code we want to make sure that the parameter to foo is a positive number, so we either return the parameter, or an error saying that the parameter isn't positive.
+
+{{#playground result_option.rs editable}}
+
+`Option` has two variants as well, it's either `Some` or `None`. `Some` in this case means it isn't null, and `None` means it is.
+
+> [!EXERCISE]
+> Replace the `Result` with and `Option` instead and return "null" when it's a negative number. Rust has good error messages to help you along.
