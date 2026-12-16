@@ -10,7 +10,7 @@ A trait definition looks a lot like an interface in Java or Typescript. Which ma
 ## `Display` and `Debug`
 The `Display` and `Debug` traits are used to convert types to text.
 
-To call the display trait, you can use `{}` to refer to an argument of the `println!()` macro. You can be more specific by using `{0}` for the first argument after the formatting string. Next to this you can add specifiers to it as well, for this you first have to seperate out the argument and the specifier with a colon, and then write down a specifier. For the `Debug` trait for example you'd use the `?` specifier, resulting in `{:?}` (or `{0:?}` if you want to be overly specific).
+To call the display trait, you can use `{}` to refer to an argument of the `println!()` macro. You can be more specific by using `{0}` for the first argument after the formatting string. Next to this you can add specifiers to it as well, for this you first have to seperate out the argument and the specifier with a colon, and then write down a specifier. For the `Debug` trait for example you'd use the `?` specifier, resulting in `{:?}` (or `{0:?}` if you want to be overly specific). Debug is a trait that's easily used to print information about a `struct` or `enum`, it should normally print the entire contents of the struct, but this can be changed by implementing it in a different way of course.
 
 {{#playground traits.rs editable}}
 
@@ -33,3 +33,13 @@ Normally you'd only define an `impl From<X> for Y` for your code, since you get 
 
 > [!EXERCISE]
 > Try to implement `From<B> for A` and use it as well
+
+## `derive`ing traits
+Some traits can be automatically implemented for your `struct`s and `enum`s. This does tend to have the requirement that all fields in your `struct` or `enum` implement the trait as well, and that a macro is defined that can do the automatic imlementation.
+
+For example our `Debug` trait can be automatically `derive`d if all items in the `struct` implement `Debug` as well.
+
+{{#playground derive.rs editable}}
+
+> [!EXERCISE]
+> Try to make the `derive` fail. And then fix it. (you may need a second struct for this)
