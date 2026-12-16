@@ -41,6 +41,20 @@ The other difference between `mut` and shadowing is that because we’re effecti
 
 If you instead try to use a `let mut` variable without shadowing in the second line, you'll get a compiler error.
 
+## Enums
+Rust enums are closer to an abstract superclass than enums in most imperative/oop languages. Enums are essentially one struct with multiple possible bodies, but you need to be explicit about what variant you're talking about.
+
+To check which enum variant you're using you can use the `match` statement. It's a more powerful switch statement which enforces you to go through all variants of a type, and since `u8` is just a regular type it will force you to go through all 256 numbers if you use it in a match statement.
+
+{{#playground enums.rs editable}}
+
+> [!EXERCISE]
+> Add another variant to the enum and implement the do_magic function for it.
+>
+> First just add the new variant to the enum and then see what error the `match` statement produces.
+
+
+
 ## `Result` and `Option`
 The enums `Result` and `Option` are used for error handling. You should see the `Result` enum as an exception, and the `Option` enum as a nullable value.
 
